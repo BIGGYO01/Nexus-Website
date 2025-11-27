@@ -1,8 +1,13 @@
 * {
     margin: 0;
     padding: 0;
-    border-spacing: border-box;
+    box-sizing: border-box;
 }
+
+
+/* ============================
+   NAVIGATION
+=============================== */
 
 nav {
     display: flex;
@@ -22,15 +27,22 @@ nav ul {
     display: flex;
     gap: 40px;
 }
+
 nav ul li {
     cursor: pointer;
-    /* cursor: ; */
     color: #333;
     font-weight: bold;
 }
+
 nav ul li:hover {
     color: green;
 }
+
+
+/* ============================
+   HERO
+=============================== */
+
 body {
     font-family: Arial, sans-serif;
     line-height: 1.6;
@@ -40,14 +52,14 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 50px 0;
+    padding: 50px 20px;
     background-color: #eee;
+    text-align: center;
 }
 
 .hero h1 {
     font-size: 52px;
-    text-align: center;
-    line-height: 1;
+    line-height: 1.1;
 }
 
 .hero h1 span {
@@ -55,30 +67,37 @@ body {
 }
 
 .hero p {
-     color: orange;
-     padding-top: 20px;
+    color: orange;
+    padding-top: 20px;
 }
+
+
+/* ============================
+   ABOUT SECTION
+=============================== */
 
 .section {
     display: flex;
     gap: 80px;
-    justify-content: space-evenly;
-    padding-top: 15px;
+    justify-content: center;
+    padding: 30px 20px;
+    flex-wrap: wrap;
 }
 
-.about-image {
+.about-image img {
+    width: 100%;
+    max-width: 400px;
     border-radius: 15px;
 }
 
 .about-content {
     background-color: #333;
-    text-align: justify;
     width: 50%;
-    height: 250x;
+    min-width: 280px;
     padding: 20px;
     border-radius: 10px;
     color: white;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: justify;
 }
 
 #nexus-text {
@@ -87,31 +106,7 @@ body {
     text-decoration: underline;
 }
 
-/* Section Service */
-.section-services {
-    background-color: rgb(101, 241, 101);
-    width: 82%;
-    margin-left: 115px;
-    margin-top: 20px;
-    border-radius: 10px;
-    /* text-align: justify; */
-    padding: 20px;
-    text-transform: uppercase;
-}
-
-/* .service{
-     background-color: rgb(101, 241, 101);
-    width: 82%;
-    margin-left: inherit;
-    margin-top:inherit;
-    border-radius:inherit;
-    padding: inherit;
-    text-transform:inherit ;
-    border: 10px;
-    margin: 20px;
-    padding: 20px;
-} */
-.about-button{
+.about-button {
     background-color: black;
     color: white;
     padding: 10px 20px;
@@ -120,46 +115,156 @@ body {
     border-radius: 5px;
     font-weight: bold;
     font-size: 16px;
-    
 }
 
-.about-button:hover{
+.about-button:hover {
     background-color: white;
     color: black;
-    padding: 10px 20px;
-    border: none;
-    cursor: pointer;
-
 }
 
-.contact-form{
+
+/* ============================
+   SERVICES
+=============================== */
+
+.section-services {
+    background-color: rgb(101, 241, 101);
+    width: 82%;
+    margin: 20px auto;
+    border-radius: 10px;
+    padding: 20px;
+    text-transform: uppercase;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.service {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: justify;
+}
+
+
+/* ============================
+   GALLERY
+=============================== */
+
+.gallery .images {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+
+/* ============================
+   CONTACT SECTION
+=============================== */
+
+.section-contact {
+    padding: 20px;
+}
+
+.cccccc {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.contact-form {
     background-color: #333;
     margin: 20px;
-    padding-left: 25px;
-    padding-top: 10px;
-    padding-right: 150px;
-    padding-bottom: 10px;
+    padding: 20px;
     border-radius: 30px;
     color: white;
-    margin-right: 10px;
-}
-/* 
-.form-input {
-    width: 100%;
-    padding: 10px;
-    margin-top: 5px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-} */
-
-.section-contact{
-    margin-right: 750px;
-
+    flex: 1;
+    min-width: 260px;
 }
 
 .contact-info {
-     display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 30px;
-  margin-top: 40px;
+    margin-top: 40px;
+}
+
+
+/* ============================
+   FOOTER
+=============================== */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #111;
+    color: white;
+    margin-top: 20px;
+}
+
+
+/* ==========================================
+   🔥 RESPONSIVE BREAKPOINTS
+========================================== */
+
+
+/* Tablets */
+
+@media (max-width: 992px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .gallery .images {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .about-content {
+        width: 100%;
+    }
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    nav ul {
+        display: none;
+        /* add hamburger later */
+    }
+    .hero h1 {
+        font-size: 38px;
+    }
+    .section {
+        flex-direction: column;
+        text-align: center;
+    }
+    .section-services {
+        width: 95%;
+    }
+    .container {
+        grid-template-columns: 1fr;
+    }
+    .gallery .images {
+        grid-template-columns: 1fr;
+    }
+    .ccccc {
+        flex-direction: column;
+    }
+}
+
+
+/* Extra small phones */
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 30px;
+    }
+    .hero p {
+        font-size: 14px;
+    }
 }
